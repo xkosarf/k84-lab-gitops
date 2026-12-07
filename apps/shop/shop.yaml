@@ -42,7 +42,9 @@ spec:
           type: RuntimeDefault
       containers:
       - name: podinfo
-        image: ghcr.io/stefanprodan/podinfo:6.17.0
+        # 6.10.2: the newest podinfo with a classic cosign signature (.sig tag). From 6.11.0 podinfo
+        # signs only in the new bundle format, which Kyverno ClusterPolicy verifyImages doesn't read.
+        image: ghcr.io/stefanprodan/podinfo:6.10.2
         imagePullPolicy: IfNotPresent
         command:
         - ./podinfo
