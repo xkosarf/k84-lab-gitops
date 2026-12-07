@@ -130,6 +130,8 @@ metadata:
     app.kubernetes.io/part-of: shop
 spec:
   type: LoadBalancer
+  # No NodePorts behind the load balancer: the namespace quota allows none (services.nodeports: 0).
+  allocateLoadBalancerNodePorts: false
   loadBalancerSourceRanges:
   - 10.20.0.0/16
   selector:
